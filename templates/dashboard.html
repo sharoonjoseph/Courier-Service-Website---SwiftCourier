@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Dashboard | SwiftCourier{% endblock %}{% block content %}
+<div class="dashboard-head"><div><div class="eyebrow">CUSTOMER WORKSPACE</div><h1>Good day, {{ current_user }}.</h1><p class="muted">Here's the current picture of your shipments.</p></div><a class="button primary" href="{{ url_for('book') }}">＋ New shipment</a></div>
+<div class="stats"><div class="stat"><span>Total shipments</span><strong>{{ total }}</strong><small>All your bookings</small></div><div class="stat"><span>In progress</span><strong>{{ active }}</strong><small>Not yet delivered</small></div><div class="stat"><span>Delivered</span><strong>{{ delivered }}</strong><small>Successfully completed</small></div></div>
+<section class="panel"><div class="panel-head"><div><h2>Your shipments</h2><p class="muted">Track and review your recent bookings.</p></div><a href="{{ url_for('book') }}">Book new ↗</a></div>
+{% if shipments %}<div class="table-wrap"><table><thead><tr><th>Tracking ID</th><th>Recipient</th><th>Service</th><th>Status</th><th>Amount</th><th></th></tr></thead><tbody>
+{% for s in shipments %}<tr><td class="mono">{{ s.tracking_number }}</td><td>{{ s.receiver_name }}</td><td>{{ s.service_type }}</td><td><span class="status">{{ s.status }}</span></td><td>₹{{ "%.2f"|format(s.price) }}</td><td><a href="{{ url_for('track', tracking_number=s.tracking_number) }}">Details →</a></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty"><div class="empty-icon">▤</div><h3>No shipments yet</h3><p>Your booked deliveries will appear here.</p><a class="button primary" href="{{ url_for('book') }}">Book your first shipment</a></div>{% endif %}
+</section>{% endblock %}

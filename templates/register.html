@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Create account | SwiftCourier{% endblock %}{% block content %}
+<section class="auth-wrap"><div class="auth-aside"><div class="eyebrow">JOIN SWIFTCOURIER</div><h1>Make every delivery a little easier.</h1><p>Create an account to book shipments and keep your delivery history organized.</p></div>
+<form class="form-card" method="post"><h2>Create account</h2><p class="muted">A few details to get you started.</p>
+<label>Full name<input name="name" required autocomplete="name"></label>
+<label>Email address<input type="email" name="email" required autocomplete="email"></label>
+<label>Password<input type="password" name="password" minlength="8" required autocomplete="new-password"><small>Use at least 8 characters.</small></label>
+<button class="button primary full">Create account</button><p class="form-foot">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p></form></section>{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}SwiftCourier | Delivery made simple{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy"><div class="eyebrow">SMART LOGISTICS · SIMPLE DELIVERY</div>
+    <h1>Every parcel.<br><em>Handled with care.</em></h1>
+    <p>Book, track, and manage your deliveries in one clean, reliable place.</p>
+    <div class="hero-actions"><a class="button primary" href="{{ url_for('book') }}">Book a shipment ↗</a><a class="button ghost" href="{{ url_for('track') }}">Track a parcel</a></div>
+    <div class="trust-row"><span>✓ Secure booking</span><span>✓ Live status history</span><span>✓ Clear pricing</span></div>
+  </div>
+  <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="parcel"><div class="parcel-tape"></div><div class="parcel-label">SC<br><small>EXPRESS</small></div></div><div class="floating-tag">✦ On its way</div><div class="art-caption">DELIVERED WITH PURPOSE</div></div>
+</section>
+<section class="feature-grid">
+  <article class="feature"><span class="feature-icon">↗</span><h3>Book in minutes</h3><p>Enter shipment details and get a tracking number instantly.</p></article>
+  <article class="feature"><span class="feature-icon">◎</span><h3>Follow every step</h3><p>Check the latest status and shipment event history.</p></article>
+  <article class="feature"><span class="feature-icon">▤</span><h3>One clear dashboard</h3><p>Keep your bookings and delivery records together.</p></article>
+</section>
+<section class="track-banner"><div><div class="eyebrow">WHERE IS YOUR PARCEL?</div><h2>Track it from pickup to doorstep.</h2></div>
+<form action="{{ url_for('track') }}" method="get" class="track-inline"><input name="tracking_number" placeholder="Enter tracking number" required><button class="button primary">Track package →</button></form></section>
+{% endblock %}

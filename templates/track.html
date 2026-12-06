@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Track shipment | SwiftCourier{% endblock %}{% block content %}
+<section class="tracking-page"><div class="page-heading center"><div class="eyebrow">SHIPMENT TRACKING</div><h1>Follow your parcel.</h1><p class="muted">Enter your tracking number to view shipment progress.</p></div>
+<form class="tracking-search" method="get"><input name="tracking_number" value="{{ tracking_number }}" placeholder="e.g. SCAB12CD34" required><button class="button primary">Track shipment →</button></form>
+{% if shipment %}<section class="panel tracking-result"><div class="tracking-summary"><div><span class="muted">TRACKING NUMBER</span><h2 class="mono">{{ shipment.tracking_number }}</h2><span class="status">{{ shipment.status }}</span></div><div class="summary-price"><span class="muted">SHIPMENT PRICE</span><strong>₹{{ "%.2f"|format(shipment.price) }}</strong></div></div>
+<div class="route"><div><small>FROM</small><strong>{{ shipment.pickup_address }}</strong></div><div class="route-line">····································→</div><div><small>TO</small><strong>{{ shipment.delivery_address }}</strong></div></div>
+<h3 class="timeline-title">Tracking history</h3><div class="timeline">{% for e in events %}<div class="timeline-event"><div class="timeline-dot"></div><div><strong>{{ e.status }}</strong><p>{{ e.note }}</p><small>{{ e.location }} · {{ e.created_at }}</small></div></div>{% endfor %}</div></section>{% endif %}
+</section>{% endblock %}

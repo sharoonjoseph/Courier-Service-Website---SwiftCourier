@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Book shipment | SwiftCourier{% endblock %}{% block content %}
+<div class="page-heading"><div class="eyebrow">SHIPMENT DETAILS</div><h1>Book a courier</h1><p class="muted">Provide pickup and delivery details to create your shipment.</p></div>
+<form class="form-card wide" method="post"><div class="form-section"><h3>People</h3><div class="form-grid">
+<label>Sender name<input name="sender_name" required></label><label>Receiver name<input name="receiver_name" required></label>
+<label>Sender phone<input name="sender_phone" type="tel" required></label><label>Receiver phone<input name="receiver_phone" type="tel" required></label></div></div>
+<div class="form-section"><h3>Addresses</h3><div class="form-grid"><label>Pickup address<textarea name="pickup_address" rows="3" required></textarea></label><label>Delivery address<textarea name="delivery_address" rows="3" required></textarea></label></div></div>
+<div class="form-section"><h3>Package information</h3><div class="form-grid"><label>Service type<select name="service_type" id="serviceType" required><option value="">Choose service</option><option>Standard</option><option>Express</option><option>International</option></select></label><label>Weight (kg)<input type="number" name="weight" id="weight" min="0.1" step="0.1" value="1" required></label><label class="span-two">Package description<input name="package_description" placeholder="e.g. Documents, clothing, books" required></label></div>
+<div class="estimate"><span>Estimated shipping price</span><strong id="priceEstimate">₹120.00</strong><small>Estimate only. Actual rates may vary.</small></div></div>
+<button class="button primary">Confirm shipment booking →</button></form>{% endblock %}
